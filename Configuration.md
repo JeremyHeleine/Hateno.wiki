@@ -151,3 +151,56 @@ The key `only_if` can be used to provide a condition to test before putting the 
 ```
 
 More keys are available to define namers and fixers for the settings. This will be described more precisely in another page.
+
+## Settings tags
+
+The values of some settings can use the values of others. In the configuration file, it is useful to set the default value of a setting with respect to another. Both global settings and settings are available. Basic usage is the string `{setting:name-of-the-setting}` or `{globalsetting:name-of-the-global-setting}`. In the example below, the default value of the setting `output-dir` uses the global setting `folder`. Then, we don't need to indicate the output directory in both the global setting and this setting in future references (as in a simulation's description).
+
+```json
+{
+	"globalsettings": [
+		{
+			"name": "folder",
+			"default": "simulation"
+		}
+	],
+	"settings": [
+		{
+			"set": "output",
+			"required": true,
+			"settings": [
+				{
+					"name": "output-dir",
+					"default": "{globalsetting:folder}",
+					"exclude": true
+				}
+			]
+		}
+	]
+}
+```
+
+## Basic operations
+
+If the value of a setting is a string, everything written between two parentheses will be evaluated. In the example below, the upper bound of the interval is set by default to the opposite of the lower bound. Then, if we give the value `-1` to the lower bound, then the upper bound will be set to `1` (unless another value is specified).
+
+```json
+{
+	"settings": [
+		{
+			"set": "interval",
+			"required": true,
+			"settings": [
+				{
+					"name": "lower-bound",
+					"default": -1
+				},
+				{
+					"name": "upper-bound",
+					"default": "((-{setting:lower-bound}))"
+				}
+			]
+		}
+	]
+}
+```
