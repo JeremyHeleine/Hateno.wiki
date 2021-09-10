@@ -108,3 +108,43 @@ In [Configuration](https://github.com/JeremyHeleine/Hateno/wiki/Configuration#ba
 ```
 
 Note that not everything is allowed in an evaluated string. Numbers, strings, booleans, lists can be used, as well as arithmetic and boolean operators. Some mathematical functions can also be used (`cos`, `sin`, `tan`, `sqrt`, `abs`).
+
+## Multiple simulations
+
+We can describe multiple simulations in the same JSON file. We can simply use a list, each item being an object with the keys presented in the previous sections.
+
+```json
+[
+	{
+		"folder": "simulation1",
+		"settings": {...}
+	},
+	{
+		"folder": "simulation2",
+		"settings": {...}
+	}
+	,
+	...
+]
+```
+
+## Generating the descriptions
+
+In most cases, JSON files are not the only option to store the descriptions of the simulations. These descriptions can also be generated with a Python script, if this one defines a function called `generate()` that returns the description (either one simulation or a list of several simulations).
+
+```python
+import os
+
+def generate():
+	return [
+		{
+			'folder': os.path.join('simulations', f'x_{x}'),
+			'settings': {
+				'circle': {
+					'x': x
+				}
+			}
+		}
+		for x in [0, 0.1, 0.5]
+	]
+```
