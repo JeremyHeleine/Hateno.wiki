@@ -67,7 +67,7 @@ The second file of the config folder is `generator.json`. It defines some variab
 
 There are two variables that are used by a job (the executable that creates the simulations): `job_directory` is the name of the folder used to store the files, and `log_filename` is the name of the log file that will be created.
 
-Scripts are generated from skeletons. The name of the skeletons to use in this config should be given in the `skeletons` key. The value of this key is the name of a subfolder of the `skeletons` folder.
+Scripts are generated from skeletons. The name of the skeletons to use in this config should be given in the `skeletons` key. The value of this key is the name of a subfolder of the `skeletons` folder. See the [dedicated page about skeletons](https://github.com/JeremyHeleine/Hateno/wiki/Skeletons) to learn more about them.
 
 Simulations can be created in parallel (the way this is achieved depends on the skeletons). Set the number of allowed parallel simulations with the key `n_job`.
 
